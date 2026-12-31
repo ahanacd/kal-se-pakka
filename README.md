@@ -2,7 +2,7 @@
 
 **An interactive 90-second Behavioral Economics & Cognitive Time-Perception field study measuring the New Year's Eve "Fresh Start Effect" across the midnight threshold.**
 
-🔗 **Live Experiment:** [[https://github.io](https://github.io)](https://ahanacd.github.io/kal-se-pakka/)
+🔗 **Live Experiment:** https://ahanacd.github.io/kal-se-pakka/
 
 ---
 
