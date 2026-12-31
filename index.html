@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>The "Kal Se Pakka" Delusion Index</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="theme-sparkler">
+    <main class="app-shell">
+      <header class="top-bar">
+        <div class="brand">KAL SE PAKKA • ’27</div>
+        <div class="hud-pills">
+          <span class="step-tag" id="step-indicator">01 / 04</span>
+          <span class="coin-tag" id="coin-pill"
+            >🪙 <span id="hud-coins">1000</span></span
+          >
+        </div>
+      </header>
+
+      <!-- SCREEN 1: CRIMSON SPARKLER CLOCK MOVING INTO 2027 -->
+      <section id="step-0" class="stage">
+        <div class="sparkler-hero">
+          <div class="ember-field" id="ember-field"></div>
+          <svg class="clock-arc-svg" viewBox="0 0 420 205">
+            <path
+              d="M -20 180 Q 210 85, 440 180"
+              fill="none"
+              stroke="rgba(255, 214, 102, 0.32)"
+              stroke-width="26"
+            />
+            <path
+              d="M -20 180 Q 210 85, 440 180"
+              fill="none"
+              stroke="#FFD166"
+              stroke-width="2.5"
+              stroke-dasharray="3 12"
+            />
+            <text
+              x="58"
+              y="154"
+              fill="rgba(255, 228, 160, 0.45)"
+              font-family="Jersey 15"
+              font-size="22"
+              transform="rotate(-14 58 154)"
+            >
+              2025
+            </text>
+            <text
+              x="168"
+              y="130"
+              fill="rgba(255, 228, 160, 0.72)"
+              font-family="Jersey 15"
+              font-size="24"
+              transform="rotate(-4 168 130)"
+            >
+              2026
+            </text>
+            <text
+              x="292"
+              y="140"
+              fill="#FFF7D6"
+              font-family="Jersey 15"
+              font-size="32"
+              transform="rotate(9 292 140)"
+            >
+              2027 ✦
+            </text>
+            <g class="sweeping-hand">
+              <line
+                x1="210"
+                y1="250"
+                x2="298"
+                y2="104"
+                stroke="#FFD166"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="255"
+                cy="176"
+                r="9"
+                fill="#4A0E0E"
+                stroke="#FFD166"
+                stroke-width="4"
+              />
+              <circle cx="298" cy="104" r="8" fill="#FFF" class="spark-tip" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="open-hero">
+          <div class="kicker-gold">90-SECOND NYE EXPERIMENT • WHY PLAY?</div>
+          <h1>The “Kal Se Pakka” Delusion Index</h1>
+          <p class="sub">
+            Every Dec 31 we promise a brand-new life starting tomorrow—and quit
+            by Jan 14. Play to uncover your
+            <strong>2027 Willpower Archetype</strong>, see if you’re an
+            <em>Aloo-Posto Realist</em> or a <em>12:05 AM Zombie</em>, and
+            compare your internal brain clock against friends before & after
+            midnight!
+          </p>
+
+          <div class="open-slider-row">
+            <div class="row-between">
+              <span>Current Evening Dopamine</span>
+              <strong id="arousal-label" style="color: #ffd166"
+                >3/5 • Post-Biryani Glow 🍛</strong
+              >
+            </div>
+            <input
+              type="range"
+              id="arousal-slider"
+              class="yellow-slider"
+              min="1"
+              max="5"
+              value="3"
+              oninput="updateArousal(this.value)"
+            />
+          </div>
+
+          <button
+            class="btn-3d btn-yellow"
+            onclick="goStep('step-1', '02 / 04', 'theme-terracotta')"
+          >
+            START EXPERIMENT →
+          </button>
+          <div class="tiny-note">
+            100% silent & anonymous (safe under your blanket). Logged by Ahana
+            Chanda.
+          </div>
+        </div>
+      </section>
+      <!-- SCREEN 2: OPEN TERRACOTTA FILM-REEL STAGE -->
+      <section id="step-1" class="stage hidden">
+        <svg class="film-reel-svg" viewBox="0 0 360 66">
+          <path
+            d="M-10 46 Q 90 8, 180 36 T 370 22"
+            fill="none"
+            stroke="#181738"
+            stroke-width="32"
+          />
+          <path
+            d="M-10 46 Q 90 8, 180 36 T 370 22"
+            fill="none"
+            stroke="#FAF6EC"
+            stroke-width="24"
+            stroke-dasharray="3 14"
+          />
+          <path
+            d="M-10 46 Q 90 8, 180 36 T 370 22"
+            fill="none"
+            stroke="#F2545B"
+            stroke-width="16"
+            stroke-dasharray="28 34"
+          />
+          <path
+            d="M-10 46 Q 90 8, 180 36 T 370 22"
+            fill="none"
+            stroke="#249EA0"
+            stroke-width="16"
+            stroke-dasharray="28 34"
+            stroke-dashoffset="31"
+          />
+        </svg>
+
+        <div class="j-meta">PART 01 • 2027 WAGER MANIFEST</div>
+        <h2>Pick 2 habits you swear you’ll start tomorrow</h2>
+
+        <div class="herd-line">
+          <span class="pulse-dot"></span>
+          <span
+            ><strong>Live Herd Pulse:</strong> 78% of players bet over 70%
+            confidence — will you follow the crowd?</span
+          >
+        </div>
+
+        <div class="goals-grid" id="goals-list">
+          <div
+            class="pill-option"
+            onclick="toggleGoal(this, 'Daily coding practice')"
+          >
+            <span>Daily coding practice</span><span>💻</span>
+          </div>
+          <div
+            class="pill-option"
+            onclick="toggleGoal(this, 'Drink 3L of water daily')"
+          >
+            <span>Drink 3L of water daily</span><span>💧</span>
+          </div>
+          <div
+            class="pill-option"
+            onclick="toggleGoal(this, 'No Zomato/Swiggy past midnight')"
+          >
+            <span>No Zomato/Swiggy past midnight</span><span>🛵</span>
+          </div>
+          <div
+            class="pill-option"
+            onclick="toggleGoal(this, 'Wake up at 5:30 AM daily')"
+          >
+            <span>Wake up at 5:30 AM daily</span><span>⏰</span>
+          </div>
+          <div
+            class="pill-option"
+            onclick="toggleGoal(this, 'Gym consistently beyond Jan 14')"
+          >
+            <span>Gym consistently beyond Jan 14</span><span>💪</span>
+          </div>
+          <div
+            class="pill-option"
+            onclick="toggleGoal(this, 'Abandon doomscrolling reels')"
+          >
+            <span>Abandon doomscrolling reels</span><span>📵</span>
+          </div>
+        </div>
+
+        <div class="open-slider-row light-slider">
+          <div class="row-between">
+            <span>Survival odds by Valentine’s Day?</span>
+            <strong style="color: #9b1c1c"
+              ><span id="wager-val">75</span>% (<span id="coin-val">750</span>
+              Coins)</strong
+            >
+          </div>
+          <input
+            type="range"
+            id="wager-slider"
+            class="yellow-slider"
+            min="0"
+            max="100"
+            value="75"
+            oninput="updateWager(this.value)"
+          />
+          <div class="hint-txt" id="reality-hint">
+            Empirical 6-week habit survival rate is ~19% — bold bet!
+          </div>
+        </div>
+
+        <button
+          class="btn-3d btn-yellow"
+          id="btn-to-bribe"
+          disabled
+          onclick="showBribe()"
+        >
+          LOCK MY WAGER 🪙
+        </button>
+      </section>
+
+      <!-- SCREEN 2B: CLEAN EDITORIAL BRIBE TRAP -->
+      <section id="step-1b" class="stage hidden">
+        <div class="open-hero">
+          <div class="j-meta" style="color: #9b1c1c">TEMPTATION PIT-STOP</div>
+          <h2>Take an instant bribe before midnight?</h2>
+          <div class="bribe-strip">
+            <p>
+              Admit right now you’ll snooze your Jan 1 alarm (and go straight
+              for Sunday Aloo-Posto) to pocket
+              <strong>+350 guaranteed Laddoo Coins</strong> tonight—or risk
+              <span id="risk-coins">750</span> coins on your Future Self.
+            </p>
+          </div>
+          <div class="split-row">
+            <button class="btn-3d btn-coral" onclick="handleBribe(true)">
+              TAKE +350 COINS
+            </button>
+            <button class="btn-3d btn-teal" onclick="handleBribe(false)">
+              TRUST 2027 SELF
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: OPEN MIDNIGHT PACEMAKER -->
+      <section id="step-2" class="stage hidden">
+        <div class="open-hero" style="text-align: center">
+          <div class="kicker-gold" style="color: #ffd166">
+            PART 02 • INTERNAL NEURAL PACEMAKER
+          </div>
+          <h2 style="color: #f8fafc">The 10-Second Reality Check</h2>
+          <p class="sub" style="color: #cbd5e1">
+            Tap <strong>PLAY</strong>—the golden beacon will pulse once and
+            vanish into the dark. Count <strong>10 seconds</strong> purely in
+            your head (ignore any distractions!) and tap <strong>STOP</strong>.
+          </p>
+
+          <div class="cosmic-clock-stage" id="clock-arena">
+            <div class="orbit-ring" id="orbit-ring">
+              <div class="orbit-dot"></div>
+            </div>
+            <div class="beacon-core" id="beacon-core"></div>
+            <p id="clock-status" class="clock-caption">Ready when you are</p>
+          </div>
+
+          <button
+            class="btn-3d btn-teal"
+            id="clock-btn"
+            onclick="handleClockBtn()"
+          >
+            PLAY 10S CLOCK
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: TIME-CAPSULE RECEIPT + DARE A FRIEND -->
+      <section id="step-3" class="stage hidden">
+        <div class="receipt-paper" id="receipt-paper">
+          <div class="r-brand">KAL SE PAKKA • 2027 RECEIPT</div>
+          <div class="r-sub">
+            SESSION #<span id="res-hash"></span> •
+            <span id="res-time">11:55 PM</span>
+          </div>
+          <div class="r-diagnosis" id="diag-archetype">
+            The “Kal Se Pakka” Maximalist
+          </div>
+          <p class="r-desc" id="diag-desc"></p>
+          <div class="r-divider">------------------------------------</div>
+          <div class="r-goals-title">SWORN 2027 RESOLUTIONS:</div>
+          <div class="r-goals-list" id="res-goals"></div>
+          <div class="r-divider">------------------------------------</div>
+          <div class="r-line">
+            <span>SURVIVAL CONFIDENCE:</span><strong id="res-conf">75%</strong>
+          </div>
+          <div class="r-line">
+            <span>INSTANT BRIBE TAKEN:</span><strong id="res-bribe">NO</strong>
+          </div>
+          <div class="r-line">
+            <span>10-SEC INTERNAL CLOCK:</span
+            ><strong id="res-clock">6.80s</strong>
+          </div>
+          <div class="r-line">
+            <span>CLOCK DRIFT ERROR:</span
+            ><strong id="res-drift">-3.20s</strong>
+          </div>
+          <div class="r-divider">------------------------------------</div>
+          <div class="r-prescription" id="res-rx">
+            RX: Keep 1L water bottle on desk before sleeping.
+          </div>
+          <div class="r-barcode">|||| || ||| | |||| ||| || |||| | |||</div>
+          <div class="r-foot">VALID UNTIL FIRST SNOOZED ALARM</div>
+        </div>
+
+        <div
+          class="split-row"
+          style="max-width: 480px; margin: 18px auto 0; width: 100%"
+        >
+          <button class="btn-3d btn-coral" onclick="downloadReceiptImage()">
+            SAVE RECEIPT 📸
+          </button>
+          <button class="btn-3d btn-teal" onclick="copyShareText()">
+            DARE A FRIEND 🔥
+          </button>
+        </div>
+        <button
+          class="btn-3d btn-yellow"
+          style="max-width: 480px; margin: 12px auto 0; display: block"
+          onclick="location.reload()"
+        >
+          12:05 AM REMATCH 🔄
+        </button>
+        <div id="save-status" class="tiny-note">
+          Syncing anonymous response...
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

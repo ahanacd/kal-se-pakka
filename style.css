@@ -1,0 +1,182 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16.5px;
+  min-height: 100vh;
+  transition: background 0.55s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+/* 5 Distinct Full-Screen Background Palettes */
+body.theme-sparkler {
+  background: radial-gradient(circle at 68% 28%, #8F1D14 0%, #4A0E0E 52%, #1E0404 100%);
+  color: #FFF7E6;
+}
+body.theme-terracotta {
+  background: linear-gradient(155deg, #F5E6D3 0%, #E8B49A 55%, #D98A7C 100%);
+  color: #181738;
+}
+body.theme-sunset {
+  background: linear-gradient(155deg, #FAF0E4 0%, #F4C4A8 55%, #E59885 100%);
+  color: #181738;
+}
+body.theme-rainy {
+  background: radial-gradient(circle at 50% 45%, #232946 0%, #121629 60%, #090B16 100%);
+  color: #F8FAFC;
+}
+body.theme-receipt {
+  background: linear-gradient(155deg, #D8E2DC 0%, #A3B18A 55%, #3A5A40 100%);
+  color: #181738;
+}
+
+.app-shell { width: 100%; max-width: 780px; margin: 0 auto; min-height: 100vh; padding: 18px 20px 44px; display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+
+.top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid rgba(128,128,128,0.28); margin-bottom: 18px; }
+.brand { font-family: "Jersey 15", sans-serif; font-size: 18px; letter-spacing: 0.08em; }
+.hud-pills { display: flex; gap: 8px; align-items: center; }
+.step-tag { font-family: "Jersey 15", sans-serif; font-size: 16px; padding: 4px 12px; border-radius: 99px; background: rgba(128,128,128,0.22); }
+.coin-tag { font-family: "Jersey 15", sans-serif; font-size: 18px; padding: 4px 13px; border-radius: 99px; background: #F9C846; color: #181738; border: 2px solid #181738; box-shadow: 0 3px 0 #181738; transition: transform 0.2s; }
+.coin-tag.bump { transform: scale(1.15); }
+
+.stage { flex: 1; display: flex; flex-direction: column; justify-content: center; animation: fadeUp 0.4s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Screen 1: Sparkler Clock */
+.sparkler-hero { position: relative; width: 100%; max-width: 520px; margin: 0 auto 2px; overflow: hidden; }
+.clock-arc-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.45)); }
+.sweeping-hand { transform-origin: 210px 250px; animation: handTick 3.5s ease-in-out infinite alternate; }
+@keyframes handTick { from { transform: rotate(-16deg); } to { transform: rotate(4deg); } }
+.ember-field { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.spark-ember { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFF3B0; box-shadow: 0 0 10px #FFD166, 0 0 18px #F77F00; animation: sparkFly 1.6s ease-out infinite; }
+@keyframes sparkFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--sx), var(--sy)) scale(0.1); opacity: 0; } }
+
+/* Jersey 15 Headings + Smaller Cormorant Garamond Body */
+.open-hero { max-width: 560px; margin: 0 auto; width: 100%; }
+.kicker-gold { font-family: "Jersey 15", sans-serif; font-size: 16px; letter-spacing: 0.1em; color: #FFD166; margin-bottom: 4px; }
+h1 {
+  font-family: "Jersey 15", sans-serif;
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 56px);
+  line-height: 0.98;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+h2 {
+  font-family: "Jersey 15", sans-serif;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+.sub { font-family: "Cormorant Garamond", serif; font-size: 17px; font-weight: 500; opacity: 0.92; margin-bottom: 16px; line-height: 1.45; }
+.tiny-note { font-family: "Cormorant Garamond", serif; font-size: 14px; opacity: 0.8; margin-top: 10px; text-align: center; }
+/* Dynamic Yellow Progress Slider (Fills Only Up to Thumb) */
+.open-slider-row { padding: 10px 0 16px; border-top: 1px solid rgba(255,255,255,0.22); border-bottom: 1px solid rgba(255,255,255,0.22); margin-bottom: 18px; }
+.light-slider { border-color: rgba(24,23,56,0.22); }
+.row-between { display: flex; justify-content: space-between; align-items: center; font-size: 16.5px; font-weight: 600; margin-bottom: 10px; }
+.hint-txt { font-size: 14.5px; opacity: 0.86; margin-top: 8px; font-style: italic; }
+
+input[type="range"].yellow-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #F9C846 var(--fill-pct, 50%), rgba(128, 128, 128, 0.28) var(--fill-pct, 50%));
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].yellow-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F9C846;
+  border: 3px solid #181738;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+input[type="range"].yellow-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #F9C846;
+  border: 3px solid #181738;
+  cursor: pointer;
+}
+
+/* 3D Chunky Arcade Pill Buttons */
+.btn-3d {
+  width: 100%; padding: 13px 22px; border-radius: 999px; border: 3px solid #181738;
+  font-family: "Jersey 15", sans-serif; font-size: 21px; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase; color: #181738; cursor: pointer;
+  box-shadow: 0 7px 0 #181738; transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s;
+}
+.btn-3d:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 2px 0 #181738; }
+.btn-3d:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-yellow { background: #F9C846; }
+.btn-coral { background: #F2545B; }
+.btn-teal { background: #249EA0; }
+.split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 500px) { .split-row { grid-template-columns: 1fr; } }
+
+/* Screen 2: Frameless Film-Reel Stage */
+.film-reel-svg { width: 100%; height: 50px; display: block; margin-bottom: 8px; }
+.j-meta { font-family: "Jersey 15", sans-serif; font-size: 16px; letter-spacing: 0.1em; color: #7F1D1D; margin-bottom: 4px; }
+.herd-line { display: flex; align-items: center; gap: 9px; font-size: 15.5px; margin-bottom: 14px; padding: 8px 0; border-bottom: 1.5px dashed rgba(24,23,56,0.25); }
+.pulse-dot { width: 9px; height: 9px; background: #D9381E; border-radius: 50%; flex-shrink: 0; animation: ping 1.5s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(217,56,30,0.6); } 70% { box-shadow: 0 0 0 8px rgba(217,56,30,0); } 100% { box-shadow: 0 0 0 0 rgba(217,56,30,0); } }
+
+.goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+@media (max-width: 540px) { .goals-grid { grid-template-columns: 1fr; } }
+.pill-option {
+  background: rgba(255, 255, 255, 0.9); border: 2.5px solid #181738;
+  padding: 12px 16px; border-radius: 999px;
+  font-family: "Cormorant Garamond", serif; font-size: 16.5px; font-weight: 700; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 4px 0 #181738; transition: transform 0.1s, background 0.15s;
+}
+.pill-option.selected { background: #F9C846; transform: translateY(2px); box-shadow: 0 2px 0 #181738; }
+
+/* Screen 2B: Clean Editorial Bribe Card */
+.bribe-strip {
+  background: rgba(255, 255, 255, 0.9);
+  border-left: 6px solid #F2545B; border-top: 2px solid #181738;
+  border-right: 2px solid #181738; border-bottom: 2px solid #181738;
+  border-radius: 16px; padding: 18px 20px; font-size: 17.5px;
+  line-height: 1.5; margin-bottom: 20px; box-shadow: 0 8px 0 rgba(24, 23, 56, 0.12);
+}
+
+/* Screen 3: Open Cosmic Midnight Pacemaker */
+.cosmic-clock-stage { height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 8px 0 18px; position: relative; overflow: hidden; user-select: none; }
+.orbit-ring { width: 156px; height: 156px; border: 2px dashed rgba(249, 200, 70, 0.45); border-radius: 50%; position: absolute; animation: spinClock 10s linear infinite; }
+.orbit-ring.hidden-ring { opacity: 0; transition: opacity 0.3s; }
+.orbit-dot { width: 12px; height: 12px; background: #F2545B; border-radius: 50%; position: absolute; top: -6px; left: 50%; transform: translateX(-50%); box-shadow: 0 0 12px #F2545B; }
+@keyframes spinClock { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.beacon-core { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle, #FFF 0%, #F9C846 60%, #F2545B 100%); box-shadow: 0 0 36px #F9C846; opacity: 0; transform: scale(0.6); transition: opacity 0.25s, transform 0.25s; }
+.beacon-core.pulse { opacity: 1; transform: scale(1.25); }
+.clock-caption { margin-top: 18px; font-family: "Jersey 15", sans-serif; font-size: 20px; letter-spacing: 0.05em; color: #F9C846; z-index: 2; }
+.temptation-flyby { position: absolute; top: 25%; left: -60px; font-size: 24px; z-index: 20; animation: flyAcross 2.4s ease-in-out forwards; }
+@keyframes flyAcross { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(600px); opacity: 0; } }
+
+/* Screen 4: Receipt */
+.receipt-paper { background: #FFFDF9; color: #181738; padding: 20px 18px; font-family: "Courier New", monospace; border: 3px solid #181738; border-radius: 14px; max-width: 440px; margin: 0 auto; width: 100%; box-shadow: 0 14px 0 #181738; }
+.r-brand, .r-sub, .r-diagnosis, .r-desc, .r-divider, .r-prescription, .r-barcode, .r-foot { text-align: center; }
+.r-brand { font-weight: 700; font-size: 14px; letter-spacing: 0.08em; }
+.r-sub { font-size: 11px; color: #666; margin-bottom: 8px; }
+.r-diagnosis { font-family: "Jersey 15", sans-serif; font-size: 28px; color: #F2545B; margin: 4px 0; }
+.r-desc { font-family: "Cormorant Garamond", serif; font-size: 15.5px; font-weight: 600; color: #333; margin-bottom: 8px; line-height: 1.35; }
+.r-divider { color: #999; font-size: 11px; margin: 6px 0; overflow: hidden; }
+.r-goals-title { font-size: 10.5px; font-weight: 700; color: #555; }
+.r-goals-list { font-size: 12px; font-weight: 700; line-height: 1.45; margin-bottom: 4px; }
+.r-line { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0; }
+.r-prescription { font-family: "Cormorant Garamond", serif; font-size: 14.5px; font-style: italic; font-weight: 700; color: #181738; margin: 6px 0; }
+.r-barcode { font-size: 16px; letter-spacing: 2px; margin-top: 8px; }
+.r-foot { font-size: 9.5px; color: #666; margin-top: 3px; }
+
+
+
+
