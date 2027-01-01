@@ -37,12 +37,17 @@ Data collected across the NYE transition window is analyzed in Python (`pandas`,
 
 ---
 
-## 🚀 Running Locally
+---
 
-```bash
-git clone https://github.com
-cd kal-se-pakka
-# Open index.html in any modern browser or serve with Live Server
+## 📈 Empirical Pilot Report (NYE 2026–2027, N = 12)
+
+Data was collected across a 91-minute natural boundary window (`-44 mins` pre-midnight to `+47 mins` post-midnight IST, including 6 paired repeat rematches):
+
+- **Low-Friction Cynicism vs. Active Overconfidence:** On an independent Instagram Story poll (`n = 10`), only **20% (2/10)** voted *"Kal se pakka"* while **80% (8/10)** openly tapped *"Lying to myself"*. Yet among participants who clicked through to the incentive game (`N = 12`), **0% (0/12)** accepted the guaranteed `+350` coin bribe—and mean Feb 14 survival confidence reached **73.1%** (`+54.1%` overconfidence bias above the 19% empirical base rate; Mean Brier Error = `0.296`).
+- **Default Anchoring:** **83.3% (10/12)** of participants locked in directly at the `75%` default slider anchor (`Mann-Whitney U = 16.50, p = 0.4773` pre- vs. post-midnight).
+- **Internal Pacemaker Drift:** Subjective 10-second intervals expanded to a mean of `12.93s` (`+2.93s` drift; `Mann-Whitney U = 24.00, p = 0.0636` pre- vs. post-midnight), classifying **75% (9/12)** of late-night players into the *12:05 AM Zombie* profile.
+
+
 ```
 
 ---
