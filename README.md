@@ -48,7 +48,6 @@ Data was collected across a 91-minute natural boundary window (`-44 mins` pre-mi
 - **Internal Pacemaker Drift:** Subjective 10-second intervals expanded to a mean of `12.93s` (`+2.93s` drift; `Mann-Whitney U = 24.00, p = 0.0636` pre- vs. post-midnight), classifying **75% (9/12)** of late-night players into the *12:05 AM Zombie* profile.
 
 
-```
 
 ---
 
